@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CasaFlora · Alegría de Compartir — Catálogo &amp; Cocina Abierta</title>
+  <meta
+    name="description"
+    content="CasaFlora: alimentos vivos y especialmente sabrosos. Sales botánicas artesanales, pasadía Experiencia Cocina Abierta y servicios GIA en Gestión de Agua y Alimentos."
+  />
+  <link rel="icon" type="image/png" href="assets/logo_casaflora.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-warm: #F3ECE3;
+      --surface: #FFFFFF;
+      --blush: #F6D5D7;
+      --salmon: #D98F89;
+      --salmon-deep: #B96862;
+      --olive: #4E6245;
+      --olive-soft: #E9EFE5;
+      --olive-dark: #3B4C34;
+      --plum: #6D4C6B;
+      --ink: #312925;
+      --ink-muted: #655952;
+      --border: #E8DED2;
+      --shadow-sm: 0 4px 18px rgba(49, 41, 37, 0.06);
+      --shadow-md: 0 12px 32px rgba(49, 41, 37, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Fondo acuarela sutil */
+    .watercolor-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(246, 213, 215, 0.42) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(213, 224, 202, 0.38) 0%, transparent 40%),
+        radial-gradient(circle at 80% 78%, rgba(246, 213, 215, 0.3) 0%, transparent 44%),
+        radial-gradient(circle at 15% 85%, rgba(235, 222, 205, 0.45) 0%, transparent 40%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Navegación superior limpia */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 222, 210, 0.75);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(49, 41, 37, 0.08);
+    }
+
+    .brand-mini span {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--olive);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links a.hide-sm {
+        display: none;
+      }
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(78, 98, 69, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: #FFFFFF;
+      color: var(--olive-dark);
+      border-color: rgba(78, 98, 69, 0.32);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--olive-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-salmon {
+      background: var(--salmon-deep);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(185, 104, 98, 0.24);
+    }
+
+    .btn-salmon:hover {
+      background: #A55852;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 38px;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #FFFFFF;
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(217, 143, 137, 0.24);
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 213, 215, 0.65);
+      color: var(--salmon-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.4rem);
+      line-height: 1.12;
+      color: var(--ink);
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .hero p.lead {
+      max-width: 610px;
+      margin: 0 auto 26px;
+      color: var(--ink-muted);
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Secciones */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Tarjetas de catálogo */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .tag-blush {
+      background: rgba(246, 213, 215, 0.72);
+      color: var(--salmon-deep);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--olive-dark);
+      white-space: nowrap;
+    }
+
+    .price small {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    /* Bloque destacado Cocina Abierta */
+    .feature-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF1EE 58%, #F0F4EC 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: clamp(24px, 4vw, 42px);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .feature-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-box h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.12;
+      margin: 8px 0 12px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .feature-list .dot {
+      color: var(--salmon-deep);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .experience-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .experience-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      line-height: 1;
+      margin: 8px 0 4px;
+    }
+
+    .experience-note {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Historia / Esencia */
+    .story-box {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 38px);
+      text-align: center;
+    }
+
+    .story-box blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-style: italic;
+      color: var(--ink);
+      max-width: 720px;
+      margin: 0 auto 14px;
+      line-height: 1.3;
+    }
+
+    .story-box p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 88px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Botón flotante de WhatsApp (ideal para celular / QR en ferias) */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--olive);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 26px rgba(49, 41, 37, 0.22);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .wa-float:hover {
+      background: var(--olive-dark);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="watercolor-bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand-mini">
+        <img src="assets/logo_casaflora.png" alt="Logo CasaFlora" />
+        <span>CasaFlora</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#despensa" class="hide-sm">Despensa</a>
+        <a href="#cocina-abierta" class="hide-sm">Cocina Abierta</a>
+        <a href="#gia" class="hide-sm">GIA</a>
+        <a id="nav-form-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hacer pedido</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <img src="assets/logo_casaflora.png" alt="CasaFlora · Compartir" class="hero-logo" />
+        <div><span class="kicker">Alegría de Compartir · Artesanal Colombiano</span></div>
+        <h1>Alimentos vivos y especialmente sabrosos</h1>
+        <p class="lead">
+          Potenciadores de sabor elaborados con cosechas frescas, experiencias botánicas y cocina
+          viva en el bosque tropical andino cafetero.
+        </p>
+        <div class="hero-actions">
+          <a id="hero-form-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+            🛒 Hacer pedido en formulario
+          </a>
+          <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            💬 Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESPENSA BOTÁNICA (PRODUCTOS) -->
+    <section id="despensa">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Línea de Productos</span>
+          <h2>Despensa Botánica</h2>
+          <p>
+            Elaborados en CasaFlora con ingredientes naturales frescos y presentados en molinillo
+            para realzar cada plato de forma saludable y auténtica.
+          </p>
+        </div>
+
+        <div id="productos-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA COCINA ABIERTA -->
+    <section id="cocina-abierta">
+      <div class="container">
+        <div class="feature-box">
+          <div>
+            <span class="kicker">Pasadía · Experiencia Presencial</span>
+            <h2>Experiencia Cocina Abierta</h2>
+            <p style="color: var(--ink-muted);">
+              Una jornada de inmersión botánica y gastronómica para reconectar con la naturaleza,
+              hacer amigos y cocinar con alimentos no convencionales del bosque tropical andino cafetero.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot">✦</span><span><strong>Exploración botánica:</strong> recorrido por cosechas vivas y especies del territorio.</span></li>
+              <li><span class="dot">✦</span><span><strong>Jardines terapéuticos:</strong> pausa consciente, aromas y diálogo con la flora.</span></li>
+              <li><span class="dot">✦</span><span><strong>Cocina experiencial:</strong> preparación compartida con ingredientes frescos y saberes locales.</span></li>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a id="exp-form-btn" href="#" target="_blank" rel="noopener" class="btn btn-salmon">
+                📅 Reservar fecha en el formulario
+              </a>
+              <a id="exp-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                💬 Consultar cupos por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="experience-card">
+            <span class="tag tag-blush">Inversión por jornada</span>
+            <div class="experience-price">$ 90.000</div>
+            <div class="experience-note">COP por persona / jornada · Incluye selección de fecha en el formulario</div>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">
+              Al diligenciar tu pedido puedes elegir directamente la <strong>fecha de tu Experiencia Cocina Abierta</strong>
+              y sumar productos de la Despensa Botánica en el mismo envío.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS GIA -->
+    <section id="gia">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Servicios Especializados</span>
+          <h2>GIA · Gestión de Agua y Alimentos</h2>
+          <p>
+            Acompañamiento técnico y desarrollo productivo para proyectos sostenibles y marcas del
+            sector gastronómico y foodservice.
+          </p>
+        </div>
+
+        <div id="servicios-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- HISTORIA Y ESENCIA -->
+    <section id="historia">
+      <div class="container">
+        <div class="story-box">
+          <span class="kicker">Nuestra Esencia</span>
+          <blockquote>
+            “La flora es inspiración y metáfora de cómo se desarrollan muchas formas de vida; la Casa
+            es el lugar de reunión, de compartir.”
+          </blockquote>
+          <p>
+            Cada frasco y cada jornada nacen de cosechas propias, experimentación no convencional e
+            intercambio de saberes gastronómicos alrededor de alimentos vivos.
+          </p>
+          <div class="pills">
+            <span class="pill">🌿 Alimentación viva y local</span>
+            <span class="pill">🤝 Compartir experiencias</span>
+            <span class="pill">🪵 Ahumado artesanal en podas de café y cítricos</span>
+            <span class="pill">🇨🇴 Envíos a nivel nacional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social-row">
+        <a id="footer-form-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          🛒 Formulario de Compras
+        </a>
+        <a id="footer-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+          💬 WhatsApp CasaFlora
+        </a>
+        <a
+          href="https://www.instagram.com/arcoiriscasaflora/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-whatsapp btn-sm"
+        >
+          📸 @arcoiriscasaflora
+        </a>
+      </div>
+      <p>CasaFlora · Alegría de Compartir · Todos los precios en pesos colombianos (COP).</p>
+    </div>
+  </footer>
+
+  <a id="wa-float-btn" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a CasaFlora">
+    💬 Pedir por WhatsApp
+  </a>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN CENTRAL DE CASAFLORA (edita aquí si cambia WhatsApp o precios)
+    // =========================================================================
+    const CASAFLORA_CONFIG = {
+      whatsappNumero: "573146451508", // Formato internacional sin + ni espacios (57 = Colombia)
+      formComprasUrl: "https://docs.google.com/forms/d/e/1FAIpQLSco_X8bSmHTFaJrDvq1HWLvPMnTrxX5MgFudC9M5nvxC05EjA/viewform",
+      instagramUrl: "https://www.instagram.com/arcoiriscasaflora/",
+      productos: [
+        {
+          nombre: "SalOrigen",
+          etiqueta: "Despensa · Ahumada",
+          precio: "$ 20.000",
+          unidad: "por unidad",
+          descripcion:
+            "Sal marina de Manaure enriquecida con vegetales y hierbas aromáticas, ahumada durante 2 horas en podas de café y cítricos.",
+        },
+        {
+          nombre: "MañaHumo",
+          etiqueta: "Despensa · Mañoco",
+          precio: "$ 20.000",
+          unidad: "por unidad",
+          descripcion:
+            "Mezcla artesanal a base de mañoco que integra nuestra sal enriquecida ahumada, achiote y vinagre de madre.",
+        },
+        {
+          nombre: "MañaFloral",
+          etiqueta: "Despensa · Frutas & Flores",
+          precio: "$ 20.000",
+          unidad: "por unidad",
+          descripcion:
+            "Mañoco y sal marina combinados con frutas y flores de cosecha deshidratadas para un toque aromático y vibrante.",
+        },
+        {
+          nombre: "SalAji",
+          etiqueta: "Despensa · Picante suave",
+          precio: "$ 20.000",
+          unidad: "por unidad",
+          descripcion:
+            "Sal marina artesanal fusionada con ají de cosecha fresca para despertar sabores en sopas, carnes, vegetales y frutas.",
+        },
+      ],
+      serviciosGia: [
+        {
+          nombre: "GIA Agua",
+          etiqueta: "Consultoría · Agua",
+          precio: "$ 60.000",
+          unidad: "por hora",
+          descripcion:
+            "Diseño y asesoría en sistemas de cosecha de agua lluvia y potabilización adaptados a cada proyecto.",
+        },
+        {
+          nombre: "GIA Maquila",
+          etiqueta: "Producción · Foodservice",
+          precio: "$ 450.000",
+          unidad: "jornada 4 horas",
+          descripcion:
+            "Desarrollo y maquila de productos alimenticios artesanales y funcionales para marcas y el sector foodservice.",
+        },
+      ],
+    };
+
+    function waLink(mensaje) {
+      return `https://wa.me/${CASAFLORA_CONFIG.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+    }
+
+    // Asignar enlaces principales
+    const formUrl = CASAFLORA_CONFIG.formComprasUrl;
+    ["nav-form-btn", "hero-form-btn", "exp-form-btn", "footer-form-btn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = formUrl;
+    });
+
+    const msgGeneral = "Hola CasaFlora 🌿 Vi su catálogo web y me gustaría hacer un pedido / recibir información.";
+    ["hero-wa-btn", "footer-wa-btn", "wa-float-btn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = waLink(msgGeneral);
+    });
+
+    const expWa = document.getElementById("exp-wa-btn");
+    if (expWa) {
+      expWa.href = waLink("Hola CasaFlora 🌿 Quisiera consultar fechas y disponibilidad para la Experiencia Cocina Abierta.");
+    }
+
+    // Renderizar tarjetas de Despensa Botánica
+    const prodGrid = document.getElementById("productos-grid");
+    CASAFLORA_CONFIG.productos.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="tag">${p.etiqueta}</span>
+            <div class="price">${p.precio}<small>${p.unidad}</small></div>
+          </div>
+          <h3>${p.nombre}</h3>
+          <p>${p.descripcion}</p>
+        </div>
+        <div class="card-actions">
+          <a href="${waLink(`Hola CasaFlora 🌿 Quiero pedir ${p.nombre} (${p.precio}).`)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="flex:1;">
+            💬 WhatsApp
+          </a>
+          <a href="${formUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">
+            🛒 Pedir
+          </a>
+        </div>
+      `;
+      prodGrid.appendChild(card);
+    });
+
+    // Renderizar tarjetas de Servicios GIA
+    const giaGrid = document.getElementById("servicios-grid");
+    CASAFLORA_CONFIG.serviciosGia.forEach((s) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="tag tag-blush">${s.etiqueta}</span>
+            <div class="price">${s.precio}<small>${s.unidad}</small></div>
+          </div>
+          <h3>${s.nombre}</h3>
+          <p>${s.descripcion}</p>
+        </div>
+        <div class="card-actions">
+          <a href="${waLink(`Hola CasaFlora 🌿 Me interesa el servicio ${s.nombre} (${s.precio} ${s.unidad}).`)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="flex:1;">
+            💬 Cotizar por WhatsApp
+          </a>
+          <a href="${formUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">
+            📝 Solicitar
+          </a>
+        </div>
+      `;
+      giaGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
